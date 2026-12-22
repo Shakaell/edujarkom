@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Belajar - EduJarkom</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f4f6ff;
+            color: #29345c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 600px;
+            padding: 35px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px #dfe3f2;
+            text-align: center;
+        }
+
+        h1 {
+            color: #6558df;
+        }
+
+        .nilai {
+            font-size: 65px;
+            font-weight: bold;
+            color: #6558df;
+            margin: 20px 0;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #eeebff;
+            color: #6558df;
+            border-radius: 15px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #77809c;
+        }
+
+        .tombol {
+            display: block;
+            margin-top: 15px;
+            padding: 14px;
+            background: #6558df;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .tombol:hover {
+            background: #5143c5;
+        }
+
+        .sekunder {
+            background: #e9eaff;
+            color: #6558df;
+        }
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+    <h1>🎉 Hasil Belajarmu!</h1>
+
+    <p>Berikut hasil dari kuis yang sudah kamu kerjakan.</p>
+
+    <div class="nilai">{{ nilai }}</div>
+    <p>Nilai Kuis dari 100</p>
+
+    <div class="level">
+        Kemampuan: {{ level }}
+    </div>
+
+    {% if jenis_kuis == "ulang" %}
+
+        {% if lulus_ulang %}
+            <h2>🌟 Hebat! Kamu Berhasil!</h2>
+            <p>
+                Nilai kuis ulangmu sudah mencapai minimal 80.
+                Sekarang Materi 1 sudah tuntas dan Materi 2 terbuka.
+            </p>
+            <a href="/materi/2" class="tombol">
+                Buka Materi 2 →
+            </a>
+        {% else %}
+            <h2>💪 Tetap Semangat!</h2>
+            <p>
+                Nilaimu belum mencapai 80.
+                Pelajari kembali materi dan coba kuis sekali lagi.
+            </p>
+            <a href="/materi/1" class="tombol">
+                Pelajari Materi 1 Lagi
+            </a>
+            <a href="/kuis/ulang" class="tombol sekunder">
+                Ulangi Kuis →
+            </a>
+        {% endif %}
+
+    {% else %}
+
+        {% if level == "Rendah" %}
+            <h2>🌱 Ayo Belajar Lagi!</h2>
+            <p>
+                Kamu perlu mengulang materi dasar agar
+                lebih memahami jaringan komputer.
+            </p>
+            <a href="/materi/1" class="tombol">
+                Pelajari Materi 1 Lagi
+            </a>
+            <a href="/kuis/ulang" class="tombol sekunder">
+                Ikuti Kuis Pengulangan
+            </a>
+
+        {% elif level == "Sedang" %}
+            <h2>🚀 Sedikit Lagi!</h2>
+            <p>
+                Pemahamanmu sudah berkembang.
+                Ayo perkuat pengetahuanmu melalui latihan lagi.
+            </p>
+            <a href="/materi/1" class="tombol">
+                Pelajari Materi Lagi
+            </a>
+            <a href="/kuis/ulang" class="tombol sekunder">
+                Ikuti Kuis Penguatan
+            </a>
+
+        {% else %}
+            <h2>🏆 Luar Biasa!</h2>
+            <p>
+                Kamu menunjukkan pemahaman yang baik.
+                Materi berikutnya sudah terbuka.
+            </p>
+            <a href="/materi/2" class="tombol">
+                Lanjut ke Materi 2 →
+            </a>
+        {% endif %}
+
+    {% endif %}
+
+    <a href="/materi" class="tombol sekunder">
+        Kembali ke Daftar Materi
+    </a>
+
+</div>
+</body>
+</html>

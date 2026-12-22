@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Materi 1 - EduJarkom</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 18px;
+    font-family: Arial, sans-serif;
+    color: #35266f;
+    background:
+        radial-gradient(circle at 10% 15%, #d6c5ff 0, transparent 25%),
+        radial-gradient(circle at 90% 80%, #d9c8ff 0, transparent 28%),
+        linear-gradient(135deg, #c9b5ff, #eee5ff, #d8ceff);
+    overflow-x: hidden;
+}
+
+/* ORNAMEN */
+.ornamen {
+    position: fixed;
+    pointer-events: none;
+    animation: melayang 4s ease-in-out infinite;
+    z-index: 0;
+}
+
+.o1 { top: 10%; left: 5%; font-size: 40px; }
+.o2 { top: 25%; right: 5%; font-size: 35px; animation-delay: 1s; }
+.o3 { bottom: 15%; left: 6%; font-size: 38px; animation-delay: 2s; }
+.o4 { bottom: 12%; right: 7%; font-size: 40px; animation-delay: .5s; }
+
+@keyframes melayang {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-17px) rotate(8deg); }
+}
+
+/* KARTU UTAMA */
+.container {
+    position: relative;
+    max-width: 900px;
+    margin: 15px auto;
+    padding: 40px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #f8f4ff, #e8ddff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 18px 45px #7560b955;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: #c8b5ff;
+    opacity: .35;
+    border-radius: 50%;
+    top: -120px;
+    right: -70px;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: #d7c8ff;
+    opacity: .4;
+    border-radius: 50%;
+    bottom: -100px;
+    left: -60px;
+}
+
+/* HEADER */
+.header-kuis {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+    margin-bottom: 30px;
+}
+
+.ikon-utama {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 18px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #b9a1ff, #e5baff);
+    font-size: 45px;
+    box-shadow: 0 8px 18px #9276db55;
+    animation: denyut 2s infinite;
+}
+
+@keyframes denyut {
+    50% { transform: scale(1.08); }
+}
+
+h1 {
+    color: #5637bd;
+    font-size: 35px;
+    margin: 0 0 14px;
+}
+
+.petunjuk {
+    color: #74649e;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.label-misi {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 22px;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #7956df, #aa80ef);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 13px #8864d855;
+}
+
+/* PROGRES */
+.progres-box {
+    position: relative;
+    z-index: 1;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #dcd0ff, #eee3ff);
+    border: 1px solid #c9b7ff;
+}
+
+.progres-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #5637bd;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.progres-latar {
+    height: 12px;
+    background: #c2b0ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progres-isi {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #704bd4, #c07af2);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+/* PESAN */
+.flash {
+    position: relative;
+    z-index: 1;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #ffe0ee;
+    color: #9d2862;
+    border-radius: 12px;
+}
+
+/* KARTU SOAL */
+.soal {
+    position: relative;
+    z-index: 1;
+    margin: 22px 0;
+    padding: 25px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, #e9e0ff, #f3eaff);
+    border: 1px solid #d4c3ff;
+    border-left: 7px solid #8059dd;
+    box-shadow: 0 6px 15px #9c83d51c;
+    transition: .25s;
+}
+
+.soal:nth-of-type(even) {
+    background: linear-gradient(135deg, #e2d8ff, #eee6ff);
+}
+
+.soal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px #9273cf35;
+}
+
+.pertanyaan {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.nomor {
+    min-width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #6845cc, #a078ed);
+    box-shadow: 0 4px 10px #7854cf55;
+}
+
+.pertanyaan p {
+    color: #443477;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+/* PILIHAN */
+.pilihan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border-radius: 13px;
+    border: 1px solid #d1c1f3;
+    background: #f8f4ff;
+    color: #55477e;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pilihan:hover {
+    background: #dcd0ff;
+    border-color: #9272e1;
+    transform: translateX(4px);
+}
+
+.pilihan:has(input:checked) {
+    background: #cbb9ff;
+    border: 2px solid #7149ce;
+    color: #42249c;
+    font-weight: bold;
+}
+
+input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #704bd4;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* TOMBOL */
+button {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 18px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #5c39c5, #9466e8);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 18px #7954ce55;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(120deg, #4829a8, #8051d5);
+    box-shadow: 0 12px 23px #7954ce77;
+}
+
+.catatan {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    text-align: center;
+    color: #806fa8;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px 10px; }
+    .container { padding: 27px 16px; }
+    h1 { font-size: 26px; }
+    .pertanyaan p { font-size: 15px; }
+    .pilihan { font-size: 14px; padding: 12px; }
+    .ornamen { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ornamen o1">✨</div>
+<div class="ornamen o2">💜</div>
+<div class="ornamen o3">⭐</div>
+<div class="ornamen o4">🚀</div>
+
+<div class="container">
+
+    <div class="header-kuis">
+        <div class="ikon-utama">🧠</div>
+        <h1>Kuis Jaringan Komputer</h1>
+
+        <p class="petunjuk">
+            Materi 1: Konsep Dasar Jaringan Komputer
+            <br>
+            Jawablah semua 5 pertanyaan berikut.
+        </p>
+
+        <div class="label-misi">🎮 Misi Kuis Materi 1</div>
+    </div>
+
+    <div class="progres-box">
+        <div class="progres-info">
+            <span>📋 Progres Jawaban</span>
+            <span id="jumlahJawaban">0 dari 5 terjawab</span>
+        </div>
+        <div class="progres-latar">
+            <div class="progres-isi" id="progresIsi"></div>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('kuis_1') }}"
+          onsubmit="return periksaJawaban()">
+
+        <div class="soal">
+            <div class="pertanyaan">
+                <div class="nomor">1</div>
+                <p>Apa yang dimaksud dengan jaringan komputer?</p>
+            </div>
+
+            <label class="pilihan"><input type="radio" name="q1" value="a"> A. Kumpulan perangkat yang saling terhubung</label>
+            <label class="pilihan"><input type="radio" name="q1" value="b"> B. Kumpulan buku di perpustakaan</label>
+            <label class="pilihan"><input type="radio" name="q1" value="c"> C. Satu komputer tanpa perangkat lain</label>
+        </div>
+
+        <div class="soal">
+            <div class="pertanyaan">
+                <div class="nomor">2</div>
+                <p>Apa manfaat jaringan komputer?</p>
+            </div>
+
+            <label class="pilihan"><input type="radio" name="q2" value="a"> A. Membuat komputer menjadi lebih berat</label>
+            <label class="pilihan"><input type="radio" name="q2" value="b"> B. Berbagi informasi dan sumber daya</label>
+            <label class="pilihan"><input type="radio" name="q2" value="c"> C. Menghapus semua data komputer</label>
+        </div>
+
+        <div class="soal">
+            <div class="pertanyaan">
+                <div class="nomor">3</div>
+                <p>Contoh jaringan komputer di sekolah adalah...</p>
+            </div>
+
+            <label class="pilihan"><input type="radio" name="q3" value="a"> A. Buku yang tersusun di rak</label>
+            <label class="pilihan"><input type="radio" name="q3" value="b"> B. Meja dan kursi di kelas</label>
+            <label class="pilihan"><input type="radio" name="q3" value="c"> C. Komputer laboratorium yang terhubung</label>
+        </div>
+
+        <div class="soal">
+            <div class="pertanyaan">
+                <div class="nomor">4</div>
+                <p>Perangkat yang dapat digunakan untuk menghubungkan komputer ke jaringan adalah...</p>
+            </div>
+
+            <label class="pilihan"><input type="radio" name="q4" value="a"> A. Kartu jaringan (Network Interface Card)</label>
+            <label class="pilihan"><input type="radio" name="q4" value="b"> B. Speaker</label>
+            <label class="pilihan"><input type="radio" name="q4" value="c"> C. Printer tanpa koneksi jaringan</label>
+        </div>
+
+        <div class="soal">
+            <div class="pertanyaan">
+                <div class="nomor">5</div>
+                <p>Jaringan komputer memungkinkan kita untuk...</p>
+            </div>
+
+            <label class="pilihan"><input type="radio" name="q5" value="a"> A. Berbagi file dengan perangkat lain</label>
+            <label class="pilihan"><input type="radio" name="q5" value="b"> B. Menghilangkan koneksi internet</label>
+            <label class="pilihan"><input type="radio" name="q5" value="c"> C. Membuat komputer tidak bisa digunakan</label>
+        </div>
+
+        <button type="submit">🚀 Kirim Jawaban</button>
+    </form>
+
+    <div class="catatan">
+        💜 Semangat mengerjakan! Kamu pasti bisa!
+    </div>
+
+</div>
+
+<script>
+function perbaruiProgres() {
+    let jumlah = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        const jawaban = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (jawaban) jumlah++;
+    }
+
+    document.getElementById("jumlahJawaban").textContent =
+        jumlah + " dari 5 terjawab";
+
+    document.getElementById("progresIsi").style.width =
+        (jumlah / 5 * 100) + "%";
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(function(input) {
+    input.addEventListener("change", perbaruiProgres);
+});
+
+function periksaJawaban() {
+    for (let i = 1; i <= 5; i++) {
+        const jawaban = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (!jawaban) {
+            alert("Silakan jawab semua pertanyaan terlebih dahulu!");
+            return false;
+        }
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

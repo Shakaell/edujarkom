@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduJarkom - Petualangan Jaringan Komputer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #29345c;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        header {
+            background: white;
+            min-height: 80px;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px #dce1f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #6558df;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 44px;
+            text-decoration: none;
+            color: #6558df;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #eeeaff;
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: linear-gradient(120deg, #6558df, #9878ed);
+            color: white;
+            box-shadow: 0 4px 12px #6558df45;
+        }
+
+        nav a.logout {
+            background: #f0edff;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            max-width: 1120px;
+            min-height: 270px;
+            margin: 25px auto 28px;
+            padding: 30px 38px;
+            border-radius: 27px;
+            background: linear-gradient(120deg, #5549d4, #a17af5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px #c9c2f5;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 28px solid #ffffff18;
+            border-radius: 50%;
+            right: -55px;
+            top: -90px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .label {
+            display: inline-block;
+            background: #ffffff30;
+            padding: 8px 15px;
+            border-radius: 30px;
+            margin-bottom: 13px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            line-height: 1.7;
+            font-size: 15px;
+            color: #f5f2ff;
+        }
+
+        /* ILUSTRASI PERANGKAT */
+        .hero-image {
+            position: relative;
+            z-index: 2;
+            width: 300px;
+            min-width: 270px;
+            height: 205px;
+            background: #ffffff20;
+            border: 2px solid #ffffff35;
+            border-radius: 25px;
+        }
+
+        .device {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 7px 15px #4438a540;
+            animation: melayang 3s ease-in-out infinite;
+        }
+
+        .router {
+            width: 95px;
+            height: 70px;
+            left: 102px;
+            top: 68px;
+            font-size: 43px;
+            animation-delay: 0.3s;
+        }
+
+        .laptop {
+            width: 65px;
+            height: 60px;
+            left: 20px;
+            top: 20px;
+            font-size: 36px;
+        }
+
+        .computer {
+            width: 65px;
+            height: 60px;
+            right: 20px;
+            top: 20px;
+            font-size: 36px;
+            animation-delay: 0.6s;
+        }
+
+        .phone {
+            width: 52px;
+            height: 52px;
+            left: 35px;
+            bottom: 15px;
+            font-size: 30px;
+            animation-delay: 0.9s;
+        }
+
+        .wifi {
+            width: 52px;
+            height: 52px;
+            right: 35px;
+            bottom: 15px;
+            font-size: 30px;
+            animation-delay: 1.2s;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 19px;
+            animation: berkilau 2s ease-in-out infinite;
+        }
+
+        .sparkle.one {
+            top: 12px;
+            left: 145px;
+        }
+
+        .sparkle.two {
+            bottom: 12px;
+            right: 115px;
+        }
+
+        .sparkle.three {
+            top: 90px;
+            right: 8px;
+        }
+
+        @keyframes melayang {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes berkilau {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(0.9);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* KONTEN */
+        .section {
+            max-width: 1120px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+            color: #5145c8;
+        }
+
+        .section-title p {
+            color: #77809c;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* KARTU FITUR */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 16px #dfe3f2;
+            border-bottom: 5px solid var(--warna);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--bg);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+            color: var(--warna);
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            color: #77809c;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* KARTU MATERI */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .materi-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 16px #dfe3f2;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #eeeaff;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px #d2d5eb;
+        }
+
+        .materi-card .materi-icon {
+            font-size: 38px;
+            margin-bottom: 9px;
+        }
+
+        .materi-card h3 {
+            color: #6558df;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .materi-card p {
+            color: #77809c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: white;
+            text-align: center;
+            padding: 17px;
+            margin-top: 28px;
+            color: #77809c;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .hero {
+                margin: 22px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero-image {
+                width: 270px;
+                min-width: 250px;
+            }
+
+            .router {
+                left: 85px;
+            }
+
+            .feature-grid,
+            .materi-grid {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 13px;
+                padding: 15px 10px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            nav a {
+                width: 105px;
+                height: 40px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 27px 20px;
+                margin: 18px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .hero-image {
+                width: 100%;
+                max-width: 300px;
+                min-width: 0;
+            }
+
+            .router {
+                left: calc(50% - 47px);
+            }
+
+            .feature-grid,
+            .materi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                margin: 25px auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📡 EduJarkom</div>
+
+    <nav>
+        <a href="/" class="active">🏠 Beranda</a>
+        <a href="/materi">📚 Materi</a>
+        <a href="/logout" class="logout">🚪 Keluar</a>
+    </nav>
+</header>
+
+<!-- SAMBUTAN -->
+<section class="hero">
+
+    <div class="hero-text">
+        <div class="label">
+            🌟 Belajar Jadi Lebih Menyenangkan!
+        </div>
+
+        <h1>
+            Hai, {{ session.get('nama_siswa', 'Penjelajah Digital') }}! 🚀
+            Yuk, Jelajahi Dunia Jaringan Komputer!
+        </h1>
+
+        <p>
+            Selamat datang di EduJarkom!
+            Kenali komputer, router, internet, dan cara
+            berbagai perangkat saling terhubung melalui
+            petualangan belajar yang seru!
+        </p>
+    </div>
+
+    <div class="hero-image">
+
+        <div class="device laptop">💻</div>
+        <div class="device computer">🖥️</div>
+        <div class="device router">📡</div>
+        <div class="device phone">📱</div>
+        <div class="device wifi">📶</div>
+
+        <span class="sparkle one">✨</span>
+        <span class="sparkle two">⭐</span>
+        <span class="sparkle three">💜</span>
+
+    </div>
+
+</section>
+
+<!-- FITUR EDUJARKOM -->
+<section class="section">
+
+    <div class="section-title">
+        <h2>🎮 Apa yang Bisa Kamu Lakukan?</h2>
+        <p>Belajar dan temukan kemampuan terbaikmu bersama EduJarkom!</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card" style="--warna:#ff8a42; --bg:#fff0e5;">
+            <div class="feature-icon">📚</div>
+            <h3>Materi Menarik</h3>
+            <p>
+                Pelajari tiga materi jaringan komputer
+                dengan penjelasan sederhana dan contoh
+                dalam kehidupan sehari-hari.
+            </p>
+        </div>
+
+        <div class="feature-card" style="--warna:#19b9a5; --bg:#e4faf6;">
+            <div class="feature-icon">🎯</div>
+            <h3>Latihan dan Kuis</h3>
+            <p>
+                Uji pemahamanmu melalui kuis setelah
+                mempelajari setiap materi.
+            </p>
+        </div>
+
+        <div class="feature-card" style="--warna:#ed6595; --bg:#ffebf2;">
+            <div class="feature-icon">🤖</div>
+            <h3>Belajar Adaptif</h3>
+            <p>
+                Sistem AI membantu mengenali tingkat
+                pemahaman dan memberikan rekomendasi belajar.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIGA MATERI -->
+<section class="section">
+
+    <div class="section-title">
+        <h2>📖 Petualangan Belajarmu</h2>
+        <p>Ada tiga materi yang siap kamu jelajahi!</p>
+    </div>
+
+    <div class="materi-grid">
+
+        <div class="materi-card">
+            <div class="materi-icon">🌐</div>
+            <h3>Materi 1</h3>
+            <p>
+                Konsep Dasar Jaringan Komputer.
+                Kenali pengertian, manfaat,
+                dan contoh jaringan komputer.
+            </p>
+        </div>
+
+        <div class="materi-card">
+            <div class="materi-icon">🔄</div>
+            <h3>Materi 2</h3>
+            <p>
+                Model Referensi OSI.
+                Pelajari bagaimana data dikirim
+                melalui tujuh lapisan OSI.
+            </p>
+        </div>
+
+        <div class="materi-card">
+            <div class="materi-icon">🕸️</div>
+            <h3>Materi 3</h3>
+            <p>
+                Topologi Jaringan.
+                Kenali berbagai bentuk hubungan
+                antarperangkat dalam jaringan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 EduJarkom | Belajar Jaringan Jadi Menyenangkan! 💜
+</footer>
+
+</body>
+</html>
+```

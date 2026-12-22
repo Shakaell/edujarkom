@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 1 - Konsep Dasar Jaringan Komputer | EduJarkom</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #29345c;
+        }
+
+        /* NAVIGASI */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px #dce1f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #6558df;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            height: 44px;
+            text-decoration: none;
+            color: #6558df;
+            padding: 0 12px;
+            border-radius: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #eeeaff;
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: linear-gradient(120deg, #6558df, #9878ed);
+            color: white;
+            box-shadow: 0 4px 12px #6558df45;
+        }
+
+        nav a.logout {
+            background: #f0edff;
+        }
+
+        nav a.logout:hover {
+            background: #6558df;
+            color: white;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .breadcrumb {
+            color: #8790aa;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #6558df;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* JUDUL MATERI */
+        .judul {
+            position: relative;
+            background: linear-gradient(120deg, #5549d4, #a17af5);
+            color: white;
+            padding: 45px;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px #c9c2f5;
+        }
+
+        .judul::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid #ffffff25;
+            border-radius: 50%;
+            right: 65px;
+            top: -145px;
+        }
+
+        .judul::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            border: 2px solid #ffffff25;
+            border-radius: 50%;
+            right: 110px;
+            bottom: -145px;
+        }
+
+        .judul span {
+            display: inline-block;
+            background: #ffffff35;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .judul h1 {
+            position: relative;
+            z-index: 2;
+            margin: 22px 0 12px;
+            font-size: 34px;
+            max-width: 650px;
+            line-height: 1.3;
+        }
+
+        .judul p {
+            position: relative;
+            z-index: 2;
+            line-height: 1.8;
+            max-width: 600px;
+            color: #f5f2ff;
+        }
+
+        /* ORNAMEN JARINGAN KOMPUTER */
+        .ilustrasi-jaringan {
+            position: absolute;
+            width: 290px;
+            height: 220px;
+            right: 35px;
+            top: 35px;
+            z-index: 1;
+        }
+
+        .perangkat {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff28;
+            border: 1px solid #ffffff70;
+            border-radius: 19px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 20px #392b9b35;
+        }
+
+        .komputer {
+            width: 90px;
+            height: 75px;
+            font-size: 43px;
+            left: 5px;
+            top: 5px;
+            transform: rotate(-7deg);
+        }
+
+        .laptop {
+            width: 95px;
+            height: 78px;
+            font-size: 45px;
+            right: 5px;
+            top: 12px;
+            transform: rotate(7deg);
+        }
+
+        .router {
+            width: 100px;
+            height: 75px;
+            font-size: 43px;
+            left: 92px;
+            bottom: 5px;
+        }
+
+        .smartphone {
+            width: 55px;
+            height: 70px;
+            font-size: 34px;
+            right: 15px;
+            bottom: 0;
+            transform: rotate(8deg);
+        }
+
+        .wifi {
+            position: absolute;
+            top: 95px;
+            left: 28px;
+            font-size: 27px;
+            animation: mengambang 2s ease-in-out infinite;
+        }
+
+        .jaringan-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 12px #ffffff;
+        }
+
+        .dot-satu {
+            top: 88px;
+            left: 115px;
+        }
+
+        .dot-dua {
+            top: 125px;
+            right: 95px;
+        }
+
+        .dot-tiga {
+            top: 145px;
+            left: 60px;
+        }
+
+        @keyframes mengambang {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* KARTU MATERI */
+        .materi-card {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            margin-bottom: 23px;
+            box-shadow: 0 5px 18px #dfe3f2;
+            border: 1px solid #eeeaff;
+        }
+
+        .materi-card h2 {
+            color: #6558df;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .materi-card p {
+            line-height: 1.9;
+            margin-bottom: 13px;
+            color: #596582;
+        }
+
+        .tujuan {
+            padding-left: 23px;
+        }
+
+        .tujuan li {
+            margin: 13px 0;
+            line-height: 1.7;
+            color: #596582;
+        }
+
+        .contoh {
+            background: #f0edff;
+            border-left: 5px solid #8976ee;
+            padding: 22px;
+            border-radius: 15px;
+            margin-top: 17px;
+            line-height: 1.9;
+            color: #596582;
+        }
+
+        /* MANFAAT */
+        .manfaat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .manfaat-item {
+            background: #f8f7ff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e8e3ff;
+            line-height: 1.7;
+            color: #596582;
+            transition: 0.25s;
+        }
+
+        .manfaat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 16px #dcd5ff;
+        }
+
+        .manfaat-item h3 {
+            color: #6558df;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .manfaat-item .ikon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* STATUS BELAJAR */
+        .ulang-card {
+            background: #fff8e8;
+            border: 2px solid #f2d28b;
+            padding: 27px;
+            border-radius: 20px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .ulang-card h2 {
+            color: #9a6814;
+            margin-bottom: 12px;
+        }
+
+        .remedial-card {
+            background: #f0edff;
+            border: 2px solid #c9baff;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .remedial-card h2 {
+            color: #6558df;
+            margin-bottom: 12px;
+        }
+
+        /* TOMBOL */
+        .navigasi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 14px 23px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .tombol:hover {
+            transform: translateY(-3px);
+        }
+
+        .kembali {
+            background: #e5e8f5;
+            color: #536080;
+        }
+
+        .lanjut {
+            background: linear-gradient(120deg, #6558df, #9878ed);
+            color: white;
+            box-shadow: 0 5px 13px #6558df40;
+        }
+
+        .tombol-ulang {
+            background: #e9a52b;
+            color: white;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            color: #77809c;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .ilustrasi-jaringan {
+                opacity: 0.35;
+                right: 5px;
+            }
+
+            .judul h1,
+            .judul p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            nav a {
+                min-width: 100px;
+                height: 40px;
+                padding: 0 8px;
+                font-size: 13px;
+            }
+
+            .judul {
+                padding: 30px 25px;
+            }
+
+            .judul h1 {
+                font-size: 26px;
+            }
+
+            .ilustrasi-jaringan {
+                transform: scale(0.7);
+                transform-origin: top right;
+                right: -15px;
+                top: 95px;
+                opacity: 0.2;
+            }
+
+            .materi-card {
+                padding: 23px;
+            }
+
+            .manfaat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navigasi {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .navigasi a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">📡 EduJarkom</div>
+
+        <nav>
+            <a href="/">🏠 Beranda</a>
+            <a href="/materi" class="active">📚 Materi</a>
+            <a href="/logout" class="logout">🚪 Keluar</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="breadcrumb">
+            <a href="/materi">Daftar Materi</a> / Materi 1
+        </div>
+
+        <section class="judul">
+            <span>📚 MATERI 01</span>
+
+            <h1>🌐 Konsep Dasar Jaringan Komputer</h1>
+
+            <p>
+                Yuk kenali bagaimana komputer dapat saling
+                terhubung dan berbagi informasi!
+                Siap menjadi penjelajah dunia digital?
+            </p>
+
+            <!-- ILUSTRASI PERANGKAT JARINGAN -->
+            <div class="ilustrasi-jaringan" aria-hidden="true">
+                <div class="perangkat komputer">🖥️</div>
+                <div class="perangkat laptop">💻</div>
+                <div class="perangkat router">📡</div>
+                <div class="perangkat smartphone">📱</div>
+
+                <div class="wifi">📶</div>
+
+                <div class="jaringan-dot dot-satu"></div>
+                <div class="jaringan-dot dot-dua"></div>
+                <div class="jaringan-dot dot-tiga"></div>
+            </div>
+        </section>
+
+        <section class="materi-card">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+
+            <ul class="tujuan">
+                <li>Memahami pengertian jaringan komputer.</li>
+                <li>Mengetahui manfaat jaringan komputer.</li>
+                <li>Mengenal contoh jaringan komputer dalam kehidupan sehari-hari.</li>
+            </ul>
+        </section>
+
+        <section class="materi-card">
+            <h2>📖 Apa Itu Jaringan Komputer?</h2>
+
+            <p>
+                Jaringan komputer adalah hubungan antara dua
+                atau lebih perangkat yang saling terhubung
+                untuk bertukar informasi dan berbagi sumber daya.
+            </p>
+
+            <p>
+                Perangkat tersebut dapat berupa komputer,
+                laptop, tablet, atau smartphone.
+                Dengan adanya jaringan, kita bisa mengirim
+                pesan, berbagi file, dan menggunakan internet.
+            </p>
+
+            <div class="contoh">
+                💡 <b>Contoh sederhana:</b><br>
+                Ketika kamu mengirim foto kepada teman melalui
+                aplikasi pesan, perangkatmu menggunakan jaringan
+                untuk mengirimkan informasi tersebut.
+            </div>
+        </section>
+
+        <section class="materi-card">
+            <h2>⭐ Manfaat Jaringan Komputer</h2>
+
+            <p>Berikut beberapa manfaat jaringan komputer:</p>
+
+            <div class="manfaat-grid">
+
+                <div class="manfaat-item">
+                    <div class="ikon">📩</div>
+                    <h3>Berbagi Informasi</h3>
+                    Mengirim pesan dan dokumen kepada orang lain.
+                </div>
+
+                <div class="manfaat-item">
+                    <div class="ikon">🖨️</div>
+                    <h3>Berbagi Perangkat</h3>
+                    Beberapa komputer dapat menggunakan printer yang sama.
+                </div>
+
+                <div class="manfaat-item">
+                    <div class="ikon">🌍</div>
+                    <h3>Mengakses Internet</h3>
+                    Membantu kita mencari informasi dan belajar dari berbagai sumber.
+                </div>
+
+                <div class="manfaat-item">
+                    <div class="ikon">🤝</div>
+                    <h3>Memudahkan Komunikasi</h3>
+                    Menghubungkan orang-orang meskipun berada di tempat berbeda.
+                </div>
+
+            </div>
+        </section>
+
+        <section class="materi-card">
+            <h2>🏫 Contoh Jaringan di Sekitar Kita</h2>
+
+            <p>
+                Pernah menggunakan Wi-Fi di sekolah?
+                Itu merupakan salah satu contoh penggunaan
+                jaringan komputer.
+            </p>
+
+            <p>
+                Komputer di laboratorium sekolah juga dapat
+                saling terhubung untuk berbagi informasi
+                dan perangkat.
+            </p>
+
+            <div class="contoh">
+                💡 <b>Coba perhatikan:</b><br>
+                Saat beberapa komputer di laboratorium sekolah
+                terhubung ke jaringan yang sama, komputer-komputer
+                tersebut dapat saling bertukar informasi.
+            </div>
+        </section>
+
+        {% if progres and progres.status_remedial == 1 %}
+        <section class="remedial-card">
+            <h2>🌟 Fase Remedial Mandiri</h2>
+
+            <p>
+                Kamu sedang berada pada fase remedial mandiri.
+                Pelajari kembali pengertian, manfaat, dan contoh
+                jaringan komputer di atas.
+            </p>
+
+            <p>
+                Putaran remedial ke-{{ progres.putaran_remedial }}.
+                Terus berlatih untuk meningkatkan pemahamanmu!
+            </p>
+        </section>
+        {% endif %}
+
+        {% if progres and progres.status_belajar_ulang == 1 %}
+        <section class="ulang-card">
+            <h2>📚 Waktunya Belajar Ulang!</h2>
+
+            <p>
+                Kamu sudah menyelesaikan 3 percobaan kuis
+                pada putaran ini. Pelajari kembali materi
+                Konsep Dasar Jaringan Komputer.
+            </p>
+
+            <p>
+                Setelah selesai belajar, tekan tombol berikut
+                untuk membuka kesempatan kuis pada putaran
+                berikutnya.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('selesai_belajar_ulang', nomor=1) }}">
+                <button type="submit" class="tombol tombol-ulang">
+                    Saya Sudah Belajar Ulang →
+                </button>
+            </form>
+        </section>
+        {% endif %}
+
+        <div class="navigasi">
+
+            <a href="/materi" class="tombol kembali">
+                ← Daftar Materi
+            </a>
+
+            {% if not progres or (progres.tuntas != 1 and progres.status_belajar_ulang != 1) %}
+            <a href="/kuis" class="tombol lanjut">
+                🎯 Mulai Kuis →
+            </a>
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 EduJarkom | Belajar Jaringan Jadi Menyenangkan! 💜
+    </footer>
+
+</body>
+</html>
+```

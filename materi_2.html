@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 2 - EduJarkom</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #29345c;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER MATERI */
+        .success-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #6558df, #a17af5);
+            color: white;
+            padding: 45px 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px #d7d1f5;
+            margin-bottom: 30px;
+        }
+
+        .success-card::before,
+        .success-card::after {
+            content: "";
+            position: absolute;
+            border: 2px solid #ffffff30;
+            border-radius: 50%;
+        }
+
+        .success-card::before {
+            width: 220px;
+            height: 220px;
+            top: -130px;
+            left: -60px;
+        }
+
+        .success-card::after {
+            width: 260px;
+            height: 260px;
+            bottom: -170px;
+            right: -70px;
+        }
+
+        .success-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-card h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-card p {
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-label {
+            display: inline-block;
+            background: #ffffff35;
+            padding: 10px 18px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* KARTU MATERI */
+        .lesson-card {
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 7px 20px #dfe3f2;
+            border: 1px solid #eeeaff;
+        }
+
+        .lesson-card h2 {
+            color: #6558df;
+            margin-bottom: 18px;
+            font-size: 27px;
+        }
+
+        .lesson-card h3 {
+            color: #6558df;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .lesson-card p {
+            line-height: 1.8;
+            color: #68738f;
+            margin-bottom: 12px;
+        }
+
+        /* ILUSTRASI TUJUH LAPISAN OSI */
+        .osi-illustration {
+            background: linear-gradient(135deg, #f5f2ff, #edf3ff);
+            border-radius: 22px;
+            padding: 28px 20px;
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid #e7e1ff;
+        }
+
+        .osi-illustration h3 {
+            margin: 0 0 8px;
+            color: #5143c5;
+            font-size: 20px;
+        }
+
+        .osi-illustration > p {
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .osi-stack {
+            max-width: 480px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .osi-layer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            color: #443a9d;
+            font-weight: bold;
+            box-shadow: 0 3px 8px #6558df15;
+            transition: 0.25s;
+        }
+
+        .osi-layer:hover {
+            transform: translateX(5px);
+        }
+
+        .osi-layer .nomor {
+            background: #ffffffb8;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .osi-layer .nama {
+            flex: 1;
+            text-align: left;
+        }
+
+        .osi-layer .ikon {
+            font-size: 23px;
+        }
+
+        .layer-7 { background: #e5dcff; }
+        .layer-6 { background: #dedfff; }
+        .layer-5 { background: #d9eaff; }
+        .layer-4 { background: #d8f0ff; }
+        .layer-3 { background: #d8f5f2; }
+        .layer-2 { background: #e3f5e9; }
+        .layer-1 { background: #f4e9ff; }
+
+        .osi-caption {
+            margin-top: 17px;
+            color: #777f9c;
+            font-size: 13px;
+        }
+
+        /* DAFTAR OSI */
+        .osi-list {
+            background: #f4f1ff;
+            padding: 20px 25px;
+            border-radius: 15px;
+            margin-top: 15px;
+            line-height: 2;
+            color: #536080;
+        }
+
+        /* REMEDIAL */
+        .ulang-card {
+            background: #fff8e8;
+            border: 2px solid #f2d28b;
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .ulang-card h2 {
+            color: #9a6814;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .remedial-card {
+            background: #f0edff;
+            border: 2px solid #c9baff;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .remedial-card h2 {
+            color: #6558df;
+        }
+
+        /* TOMBOL */
+        .button {
+            display: inline-block;
+            background: #6558df;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: 0.3s;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: #5143c5;
+            transform: translateY(-3px);
+        }
+
+        .quiz-button {
+            background: #16a085;
+            margin-left: 10px;
+        }
+
+        .quiz-button:hover {
+            background: #12816c;
+        }
+
+        .ulang-button {
+            background: #e9a52b;
+        }
+
+        .ulang-button:hover {
+            background: #c98b1c;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #6558df;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #8991a9;
+            margin-top: 35px;
+            font-size: 14px;
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .success-card {
+                padding: 35px 20px;
+            }
+
+            .success-card h1 {
+                font-size: 25px;
+            }
+
+            .lesson-card {
+                padding: 23px;
+            }
+
+            .osi-illustration {
+                padding: 22px 12px;
+            }
+
+            .osi-layer {
+                padding: 11px 10px;
+                font-size: 13px;
+            }
+
+            .osi-layer .ikon {
+                font-size: 19px;
+            }
+
+            .button {
+                display: block;
+                margin: 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="success-card">
+        <div class="success-icon">🎉🏆</div>
+
+        <h1>Selamat! Kamu Berhasil!</h1>
+
+        <p>
+            Hebat sekali! Kamu telah berhasil menyelesaikan
+            pembelajaran sebelumnya.
+        </p>
+
+        <p>
+            Sekarang kamu sudah bisa melanjutkan
+            petualangan belajar ke materi berikutnya.
+        </p>
+
+        <div class="success-label">
+            🔓 MATERI 2 BERHASIL DIBUKA!
+        </div>
+    </section>
+
+    <section class="lesson-card" id="materi-osi">
+
+        <h2>📚 Materi 2: Model Referensi OSI</h2>
+
+        <p>
+            Selamat datang di pembelajaran kedua!
+            Kali ini kita akan mengenal Model Referensi OSI.
+        </p>
+
+        <h3>🌐 Apa Itu Model OSI?</h3>
+
+        <p>
+            Model OSI adalah model yang menjelaskan bagaimana
+            komputer saling berkomunikasi melalui jaringan.
+            Model ini membagi proses komunikasi menjadi
+            tujuh lapisan atau layer.
+        </p>
+
+        <!-- ILUSTRASI TUJUH LAPISAN OSI -->
+        <div class="osi-illustration">
+            <h3>🧩 Kenali 7 Lapisan OSI</h3>
+            <p>Setiap lapisan memiliki tugas masing-masing dalam komunikasi jaringan.</p>
+
+            <div class="osi-stack">
+                <div class="osi-layer layer-7">
+                    <span class="nomor">7</span>
+                    <span class="nama">Application</span>
+                    <span class="ikon">💻</span>
+                </div>
+
+                <div class="osi-layer layer-6">
+                    <span class="nomor">6</span>
+                    <span class="nama">Presentation</span>
+                    <span class="ikon">📝</span>
+                </div>
+
+                <div class="osi-layer layer-5">
+                    <span class="nomor">5</span>
+                    <span class="nama">Session</span>
+                    <span class="ikon">🔗</span>
+                </div>
+
+                <div class="osi-layer layer-4">
+                    <span class="nomor">4</span>
+                    <span class="nama">Transport</span>
+                    <span class="ikon">📦</span>
+                </div>
+
+                <div class="osi-layer layer-3">
+                    <span class="nomor">3</span>
+                    <span class="nama">Network</span>
+                    <span class="ikon">🌐</span>
+                </div>
+
+                <div class="osi-layer layer-2">
+                    <span class="nomor">2</span>
+                    <span class="nama">Data Link</span>
+                    <span class="ikon">🔌</span>
+                </div>
+
+                <div class="osi-layer layer-1">
+                    <span class="nomor">1</span>
+                    <span class="nama">Physical</span>
+                    <span class="ikon">🖧</span>
+                </div>
+            </div>
+
+            <div class="osi-caption">
+                Model OSI terdiri dari tujuh lapisan yang saling berhubungan.
+            </div>
+        </div>
+
+        <h3>📖 Tujuh Lapisan Model OSI</h3>
+
+        <div class="osi-list">
+            1. Physical – Mengirimkan data melalui media fisik.<br>
+            2. Data Link – Mengatur pengiriman data antarperangkat.<br>
+            3. Network – Membantu menentukan jalur pengiriman data.<br>
+            4. Transport – Mengatur pengiriman data agar sampai dengan baik.<br>
+            5. Session – Mengatur hubungan komunikasi antarperangkat.<br>
+            6. Presentation – Mengatur bentuk dan format data.<br>
+            7. Application – Berhubungan dengan aplikasi yang digunakan pengguna.
+        </div>
+
+        <h3>💡 Mengapa Model OSI Penting?</h3>
+
+        <p>
+            Model OSI membantu kita memahami bagaimana data
+            dikirim dari satu komputer ke komputer lainnya.
+            Dengan membagi proses menjadi tujuh lapisan,
+            komunikasi jaringan lebih mudah dipelajari.
+        </p>
+
+        <p>
+            Setelah mempelajari materi ini, ayo uji pemahamanmu
+            melalui kuis Materi 2!
+        </p>
+
+        {% if progres and progres.status_remedial == 1 %}
+        <section class="remedial-card">
+            <h2>🌟 Fase Remedial Mandiri</h2>
+            <p>
+                Kamu sedang berada pada fase remedial mandiri.
+                Pelajari kembali tujuh lapisan Model OSI dan
+                pahami fungsi setiap lapisannya.
+            </p>
+            <p>
+                Putaran remedial ke-{{ progres.putaran_remedial }}.
+                Terus berlatih untuk meningkatkan pemahamanmu!
+            </p>
+        </section>
+        {% endif %}
+
+        {% if progres and progres.status_belajar_ulang == 1 %}
+        <section class="ulang-card">
+            <h2>📚 Waktunya Belajar Ulang!</h2>
+
+            <p>
+                Kamu sudah menyelesaikan 3 percobaan kuis
+                pada putaran ini. Pelajari kembali tujuh
+                lapisan Model OSI sebelum melanjutkan.
+            </p>
+
+            <p>
+                Setelah selesai belajar, tekan tombol berikut
+                untuk membuka kesempatan kuis pada putaran
+                berikutnya.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('selesai_belajar_ulang', nomor=2) }}">
+                <button type="submit" class="button ulang-button">
+                    Saya Sudah Belajar Ulang →
+                </button>
+            </form>
+        </section>
+        {% endif %}
+
+        {% if not progres or (progres.tuntas != 1 and progres.status_belajar_ulang != 1) %}
+        <a href="/kuis/2" class="button quiz-button">
+            📝 Kerjakan Kuis Materi 2
+        </a>
+        {% endif %}
+
+        <a href="/materi" class="button">
+            ← Kembali ke Daftar Materi
+        </a>
+
+    </section>
+
+    <footer>
+        © 2026 EduJarkom | Terus Semangat Belajar! 💜
+    </footer>
+
+</div>
+
+</body>
+</html>
+```

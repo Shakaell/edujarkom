@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Kuis Materi 2 - EduJarkom</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f4f6ff;
+            color: #29345c;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 7px 25px #dfe3f2;
+        }
+
+        .icon {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #6558df;
+            margin-bottom: 15px;
+        }
+
+        .nilai {
+            font-size: 65px;
+            font-weight: bold;
+            color: #6558df;
+            margin: 25px 0;
+        }
+
+        .keterangan {
+            color: #77809c;
+            line-height: 1.8;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: #6558df;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .tombol:hover {
+            background: #5143c5;
+        }
+
+        .lanjut {
+            background: #16a085;
+        }
+
+        .lanjut:hover {
+            background: #12816c;
+        }
+
+        .sekunder {
+            display: block;
+            color: #6558df;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    {% if nilai >= 80 %}
+
+        <div class="icon">🏆🎉</div>
+
+        <h1>Hebat Sekali!</h1>
+
+        <p class="keterangan">
+            Selamat! Kamu berhasil menyelesaikan Kuis Materi 2.
+            Kamu sudah memenuhi nilai kelulusan.
+            Sekarang kamu boleh melanjutkan pembelajaran!
+        </p>
+
+    {% elif nilai >= 60 %}
+
+        <div class="icon">🌟</div>
+
+        <h1>Bagus! Terus Berlatih!</h1>
+
+        <p class="keterangan">
+            Kamu sudah memahami sebagian materi.
+            Pelajari kembali materi yang belum dikuasai,
+            kemudian kerjakan kuis sekali lagi.
+        </p>
+
+    {% else %}
+
+        <div class="icon">💪📚</div>
+
+        <h1>Jangan Menyerah!</h1>
+
+        <p class="keterangan">
+            Ayo pelajari kembali Materi 2.
+            Setelah itu, coba kerjakan kuis lagi.
+        </p>
+
+    {% endif %}
+
+    <div class="nilai">{{ nilai }}</div>
+
+    <p class="keterangan">
+        Jawaban benar: {{ jumlah_benar }} dari 5 soal
+    </p>
+
+    {% if nilai >= 80 %}
+
+        <a href="/materi/3" class="tombol lanjut">
+            🚀 Lanjut ke Materi 3
+        </a>
+
+    {% else %}
+
+        <a href="/materi/2" class="tombol">
+            📖 Pelajari Kembali Materi 2
+        </a>
+
+        <a href="/kuis/2" class="tombol lanjut">
+            🔄 Ulangi Kuis Materi 2
+        </a>
+
+    {% endif %}
+
+    <a href="/materi" class="sekunder">
+        Lihat Daftar Materi
+    </a>
+
+</div>
+
+</body>
+</html>

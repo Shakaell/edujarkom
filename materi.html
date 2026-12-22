@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Materi - EduJarkom</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7ff, #e9e8ff);
+            color: #26334a;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px 7%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px #dce1f0;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #6558df;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 44px;
+            padding: 0 10px;
+            text-decoration: none;
+            color: #6558df;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background: #eeeaff;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu .aktif {
+            color: white;
+            background: linear-gradient(120deg, #6558df, #9878ed);
+            box-shadow: 0 4px 12px #6558df45;
+        }
+
+        .nav-menu .keluar {
+            background: #f0edff;
+            color: #6558df;
+        }
+
+        .nav-menu .keluar:hover {
+            background: #6558df;
+            color: white;
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #5948d4, #9b72ed);
+            color: white;
+            padding: 55px 35px;
+            border-radius: 28px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px rgba(89, 72, 212, 0.15);
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 2;
+            font-size: 34px;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 2;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .ornamen {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .ornamen.komputer {
+            left: 7%;
+            top: 18%;
+            font-size: 48px;
+            opacity: .45;
+            animation: melayang 4s ease-in-out infinite;
+        }
+
+        .ornamen.wifi {
+            right: 9%;
+            top: 14%;
+            font-size: 43px;
+            opacity: .5;
+            animation: melayang 3.5s ease-in-out infinite;
+        }
+
+        .ornamen.laptop {
+            left: 15%;
+            bottom: 10%;
+            font-size: 38px;
+            opacity: .35;
+            animation: melayang 4.5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .ornamen.jaringan {
+            right: 15%;
+            bottom: 9%;
+            font-size: 40px;
+            opacity: .4;
+            animation: melayang 3.8s ease-in-out infinite;
+            animation-delay: .8s;
+        }
+
+        .lingkaran {
+            position: absolute;
+            border: 2px solid #ffffff35;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: putar 15s linear infinite;
+        }
+
+        .lingkaran.satu {
+            width: 110px;
+            height: 110px;
+            top: -40px;
+            right: 25%;
+        }
+
+        .lingkaran.dua {
+            width: 75px;
+            height: 75px;
+            bottom: -30px;
+            left: 30%;
+            animation-direction: reverse;
+        }
+
+        /* ANIMASI */
+        @keyframes melayang {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(5deg);
+            }
+        }
+
+        @keyframes putar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes denyut {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        /* DEKORASI LATAR */
+        .dekorasi {
+            position: fixed;
+            pointer-events: none;
+            user-select: none;
+            z-index: -1;
+            opacity: .22;
+            animation: melayang 6s ease-in-out infinite;
+        }
+
+        .d1 {
+            top: 25%;
+            left: 2%;
+            font-size: 38px;
+        }
+
+        .d2 {
+            top: 55%;
+            right: 3%;
+            font-size: 42px;
+            animation-delay: 1s;
+        }
+
+        .d3 {
+            bottom: 8%;
+            left: 5%;
+            font-size: 35px;
+            animation-delay: 2s;
+        }
+
+        /* KARTU MATERI */
+        .materi {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            padding: 28px;
+            margin: 22px 0;
+            border-radius: 22px;
+            box-shadow: 0 7px 22px rgba(70, 60, 150, 0.08);
+            border: 1px solid #eeeaff;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .materi:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(70, 60, 150, 0.13);
+        }
+
+        .materi h2 {
+            color: #5145cd;
+            margin-top: 0;
+            font-size: 23px;
+            line-height: 1.4;
+        }
+
+        .materi p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* BINGKAI ILUSTRASI DI DALAM KARTU */
+        .materi-ornamen {
+            float: right;
+            width: 205px;
+            min-height: 155px;
+            margin: 0 0 12px 22px;
+            padding: 12px;
+            border: 1px solid #e4ddff;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #f8f6ff, #eeebff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .materi-ornamen::before {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border: 1px dashed #b9aafa;
+            border-radius: 50%;
+            animation: putar 18s linear infinite;
+        }
+
+        .label-ilustrasi {
+            position: relative;
+            z-index: 2;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #8170dc;
+            margin-bottom: 10px;
+        }
+
+        /* ILUSTRASI MATERI 1 */
+        .perangkat {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .perangkat span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 4px 12px #d8d0f5;
+            font-size: 27px;
+            animation: melayang 3s ease-in-out infinite;
+        }
+
+        .perangkat span:nth-child(2) {
+            animation-delay: .5s;
+        }
+
+        .perangkat span:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .koneksi {
+            position: relative;
+            z-index: 2;
+            color: #917ce7;
+            font-size: 20px;
+            margin-top: 5px;
+            letter-spacing: 5px;
+            animation: denyut 2s infinite;
+        }
+
+        /* ILUSTRASI MATERI 2 - OSI */
+        .osi-stack {
+            position: relative;
+            z-index: 2;
+            width: 155px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .osi-layer {
+            height: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px #d9d2f3;
+            animation: geser 3s ease-in-out infinite alternate;
+        }
+
+        .osi-layer:nth-child(1) { background: #8977e9; }
+        .osi-layer:nth-child(2) { background: #9b83e9; animation-delay: .1s; }
+        .osi-layer:nth-child(3) { background: #a98ce9; animation-delay: .2s; }
+        .osi-layer:nth-child(4) { background: #b38ee0; animation-delay: .3s; }
+        .osi-layer:nth-child(5) { background: #987ddc; animation-delay: .4s; }
+        .osi-layer:nth-child(6) { background: #806bd5; animation-delay: .5s; }
+        .osi-layer:nth-child(7) { background: #6e5bc9; animation-delay: .6s; }
+
+        @keyframes geser {
+            from { transform: translateX(-3px); }
+            to { transform: translateX(3px); }
+        }
+
+        /* ILUSTRASI MATERI 3 - TOPOLOGI */
+        .topologi-grid {
+            position: relative;
+            z-index: 2;
+            width: 155px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+
+        .topologi-mini {
+            height: 52px;
+            background: white;
+            border: 1px solid #e3dcff;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px #dcd5f5;
+            animation: melayang 3.5s ease-in-out infinite;
+        }
+
+        .topologi-mini:nth-child(2) {
+            animation-delay: .4s;
+        }
+
+        .topologi-mini:nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        .topologi-mini:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+
+        .topologi-mini strong {
+            font-size: 19px;
+            color: #7867d7;
+        }
+
+        .topologi-mini small {
+            font-size: 9px;
+            color: #7867d7;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #e9e7ff;
+            color: #5145cd;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 8px 5px 5px 0;
+        }
+
+        .terkunci {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .tuntas {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px 7px 0 0;
+            background: linear-gradient(135deg, #6554d9, #8d6be8);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(101, 84, 217, 0.2);
+        }
+
+        .info-nilai {
+            background: #f7f6ff;
+            padding: 15px;
+            border-radius: 13px;
+            margin-top: 15px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #475569;
+            clear: both;
+        }
+
+        .penutup {
+            text-align: center;
+            color: #64748b;
+            margin: 35px 0;
+            padding: 25px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px 12px;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                width: 105px;
+                height: 40px;
+                padding: 0 8px;
+                font-size: 13px;
+            }
+
+            .container {
+                margin: 28px auto;
+            }
+
+            .hero {
+                padding: 38px 20px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .ornamen.komputer {
+                left: 3%;
+                top: 5%;
+                font-size: 30px;
+            }
+
+            .ornamen.wifi {
+                right: 4%;
+                top: 5%;
+                font-size: 28px;
+            }
+
+            .ornamen.laptop {
+                left: 5%;
+                bottom: 4%;
+                font-size: 27px;
+            }
+
+            .ornamen.jaringan {
+                right: 5%;
+                bottom: 4%;
+                font-size: 28px;
+            }
+
+            .materi {
+                padding: 22px;
+            }
+
+            .materi h2 {
+                font-size: 20px;
+            }
+
+            .materi-ornamen {
+                float: none;
+                width: 100%;
+                max-width: 260px;
+                min-height: 145px;
+                margin: 0 auto 20px;
+            }
+
+            .info-nilai {
+                clear: both;
+            }
+
+            .dekorasi {
+                opacity: .12;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ORNAMEN LATAR -->
+<div class="dekorasi d1">📡</div>
+<div class="dekorasi d2">💻</div>
+<div class="dekorasi d3">📶</div>
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">📡 EduJarkom</a>
+
+    <div class="nav-menu">
+        <a href="{{ url_for('home') }}">🏠 Beranda</a>
+        <a href="{{ url_for('daftar_materi') }}" class="aktif">📚 Materi</a>
+        <a href="{{ url_for('logout') }}" class="keluar">🚪 Keluar</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="ornamen komputer">🖥️</div>
+        <div class="ornamen wifi">📶</div>
+        <div class="ornamen laptop">💻</div>
+        <div class="ornamen jaringan">🌐</div>
+
+        <div class="lingkaran satu"></div>
+        <div class="lingkaran dua"></div>
+
+        <h1>📚 Petualangan Materi EduJarkom</h1>
+        <p>
+            Pelajari tiga materi jaringan komputer secara bertahap.
+            Selesaikan kuis dan tingkatkan kemampuanmu untuk membuka
+            materi berikutnya!
+        </p>
+    </section>
+
+    {% set progres1 = ambil_progres(session['siswa_id'], 1) %}
+    {% set progres2 = ambil_progres(session['siswa_id'], 2) %}
+    {% set progres3 = ambil_progres(session['siswa_id'], 3) %}
+
+    <!-- MATERI 1 -->
+    <div class="materi">
+
+        <div class="materi-ornamen">
+            <div class="label-ilustrasi">PERANGKAT JARINGAN</div>
+            <div class="perangkat">
+                <span>🖥️</span>
+                <span>📡</span>
+                <span>💻</span>
+            </div>
+            <div class="koneksi">〰️ 📶 〰️</div>
+        </div>
+
+        <h2>1. Konsep Dasar Jaringan Komputer</h2>
+
+        <p>
+            Pelajari pengertian, manfaat, dan contoh jaringan komputer
+            dalam kehidupan sehari-hari.
+        </p>
+
+        <span class="status">📖 Materi pertama</span>
+        <br>
+
+        <a class="tombol" href="{{ url_for('materi_1') }}">
+            Pelajari Materi
+        </a>
+
+        {% if progres1 %}
+            <div class="info-nilai">
+                Nilai terakhir: {{ progres1['nilai_terakhir'] }}<br>
+                Prediksi kemampuan: {{ progres1['prediksi_terakhir'] }}<br>
+                Percobaan: {{ progres1['percobaan'] }}/3
+            </div>
+        {% endif %}
+
+        {% if progres1 and progres1['tuntas'] == 1 %}
+            <span class="status tuntas">✅ Materi tuntas</span>
+        {% elif progres1 and progres1['status_belajar_ulang'] == 1 %}
+            <span class="status terkunci">📖 Perlu belajar ulang</span>
+        {% elif progres1 and progres1['percobaan'] >= 3 %}
+            <span class="status terkunci">🔒 Percobaan habis</span>
+        {% else %}
+            <a class="tombol" href="{{ url_for('kuis_1') }}">
+                Kerjakan Kuis
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- MATERI 2 -->
+    <div class="materi">
+
+        <div class="materi-ornamen">
+            <div class="label-ilustrasi">7 LAPISAN MODEL OSI</div>
+
+            <div class="osi-stack">
+                <div class="osi-layer">7. Application</div>
+                <div class="osi-layer">6. Presentation</div>
+                <div class="osi-layer">5. Session</div>
+                <div class="osi-layer">4. Transport</div>
+                <div class="osi-layer">3. Network</div>
+                <div class="osi-layer">2. Data Link</div>
+                <div class="osi-layer">1. Physical</div>
+            </div>
+        </div>
+
+        <h2>2. Model Referensi OSI</h2>
+
+        <p>
+            Kenali tujuh lapisan dalam model referensi OSI
+            dan fungsi setiap lapisannya.
+        </p>
+
+        {% if progres1 and progres1['tuntas'] == 1 %}
+
+            <span class="status">🔓 Materi terbuka</span>
+            <br>
+
+            <a class="tombol" href="{{ url_for('materi_2') }}">
+                Pelajari Materi
+            </a>
+
+            {% if progres2 %}
+                <div class="info-nilai">
+                    Nilai terakhir: {{ progres2['nilai_terakhir'] }}<br>
+                    Prediksi kemampuan: {{ progres2['prediksi_terakhir'] }}<br>
+                    Percobaan: {{ progres2['percobaan'] }}/3
+                </div>
+            {% endif %}
+
+            {% if progres2 and progres2['tuntas'] == 1 %}
+                <span class="status tuntas">✅ Materi tuntas</span>
+            {% elif progres2 and progres2['status_belajar_ulang'] == 1 %}
+                <span class="status terkunci">📖 Perlu belajar ulang</span>
+            {% elif progres2 and progres2['percobaan'] >= 3 %}
+                <span class="status terkunci">🔒 Percobaan habis</span>
+            {% else %}
+                <a class="tombol" href="{{ url_for('kuis_nomor', nomor=2) }}">
+                    Kerjakan Kuis
+                </a>
+            {% endif %}
+
+        {% else %}
+            <span class="status terkunci">
+                🔒 Selesaikan Materi 1 terlebih dahulu
+            </span>
+        {% endif %}
+    </div>
+
+    <!-- MATERI 3 -->
+    <div class="materi">
+
+        <div class="materi-ornamen">
+            <div class="label-ilustrasi">JENIS TOPOLOGI</div>
+
+            <div class="topologi-grid">
+                <div class="topologi-mini">
+                    <strong>⭐</strong>
+                    <small>STAR</small>
+                </div>
+
+                <div class="topologi-mini">
+                    <strong>🔄</strong>
+                    <small>RING</small>
+                </div>
+
+                <div class="topologi-mini">
+                    <strong>🚌</strong>
+                    <small>BUS</small>
+                </div>
+
+                <div class="topologi-mini">
+                    <strong>🕸️</strong>
+                    <small>MESH</small>
+                </div>
+            </div>
+        </div>
+
+        <h2>3. Topologi Jaringan</h2>
+
+        <p>
+            Pelajari berbagai bentuk hubungan perangkat
+            dalam sebuah jaringan komputer.
+        </p>
+
+        {% if progres2 and progres2['tuntas'] == 1 %}
+
+            <span class="status">🔓 Materi terbuka</span>
+            <br>
+
+            <a class="tombol" href="{{ url_for('materi_3') }}">
+                Pelajari Materi
+            </a>
+
+            {% if progres3 %}
+                <div class="info-nilai">
+                    Nilai terakhir: {{ progres3['nilai_terakhir'] }}<br>
+                    Prediksi kemampuan: {{ progres3['prediksi_terakhir'] }}<br>
+                    Percobaan: {{ progres3['percobaan'] }}/3
+                </div>
+            {% endif %}
+
+            {% if progres3 and progres3['tuntas'] == 1 %}
+                <span class="status tuntas">
+                    🏆 Materi terakhir berhasil dituntaskan!
+                </span>
+            {% elif progres3 and progres3['status_belajar_ulang'] == 1 %}
+                <span class="status terkunci">📖 Perlu belajar ulang</span>
+            {% elif progres3 and progres3['percobaan'] >= 3 %}
+                <span class="status terkunci">🔒 Percobaan habis</span>
+            {% else %}
+                <a class="tombol" href="{{ url_for('kuis_nomor', nomor=3) }}">
+                    Kerjakan Kuis
+                </a>
+            {% endif %}
+
+        {% else %}
+            <span class="status terkunci">
+                🔒 Selesaikan Materi 2 terlebih dahulu
+            </span>
+        {% endif %}
+    </div>
+
+    <div class="penutup">
+        🎓 Kamu telah mencapai akhir daftar materi EduJarkom.
+        <br>
+        Terus belajar dan tingkatkan kemampuan jaringan komputermu!
+    </div>
+
+</div>
+
+</body>
+</html>
+```

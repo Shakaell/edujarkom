@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 3 - Topologi Jaringan - EduJarkom</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #29345c;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            box-shadow: 0 4px 15px #dce1f0;
+        }
+
+        header a {
+            color: #6558df;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .judul {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #6558df, #a17af5);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+        }
+
+        .judul span {
+            display: inline-block;
+            background: #ffffff35;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .judul h1 {
+            position: relative;
+            z-index: 2;
+            margin: 22px 0 12px;
+            font-size: 32px;
+        }
+
+        .judul p {
+            position: relative;
+            z-index: 2;
+            line-height: 1.7;
+            max-width: 580px;
+        }
+
+        .hiasan-judul {
+            position: absolute;
+            right: 35px;
+            top: 35px;
+            font-size: 95px;
+            opacity: .18;
+            transform: rotate(-12deg);
+        }
+
+        .materi-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px #dfe3f2;
+        }
+
+        .materi-card h2 {
+            color: #6558df;
+            margin-bottom: 17px;
+        }
+
+        .materi-card h3 {
+            color: #6558df;
+            margin: 22px 0 12px;
+        }
+
+        .materi-card p {
+            line-height: 1.9;
+            margin-bottom: 12px;
+            color: #596582;
+        }
+
+        .contoh {
+            background: #e9e5ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            line-height: 1.8;
+            color: #536080;
+        }
+
+        .tujuan li {
+            margin: 12px 0 12px 22px;
+            line-height: 1.7;
+        }
+
+        .topologi {
+            background: #f4f1ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            line-height: 1.9;
+            color: #536080;
+        }
+
+        /* Ilustrasi empat topologi */
+        .ilustrasi-topologi {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 25px 0 5px;
+        }
+
+        .topologi-item {
+            background: linear-gradient(145deg, #f7f5ff, #eeebff);
+            border: 1px solid #e3ddff;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            transition: .25s;
+        }
+
+        .topologi-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #dcd5ff;
+        }
+
+        .topologi-item h3 {
+            margin: 8px 0 5px;
+            color: #6558df;
+        }
+
+        .topologi-item p {
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .diagram {
+            position: relative;
+            width: 190px;
+            height: 145px;
+            margin: 8px auto;
+        }
+
+        .node {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 2px solid #8b78ec;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            z-index: 2;
+            box-shadow: 0 3px 7px #d9d2fa;
+        }
+
+        .garis {
+            position: absolute;
+            height: 3px;
+            background: #a99af2;
+            transform-origin: left center;
+            z-index: 1;
+            border-radius: 5px;
+        }
+
+        /* Star */
+        .star .pusat {
+            left: 80px;
+            top: 57px;
+            background: #6558df;
+            color: white;
+            border-color: #6558df;
+        }
+
+        .star .n1 { left: 80px; top: 3px; }
+        .star .n2 { left: 145px; top: 57px; }
+        .star .n3 { left: 80px; top: 112px; }
+        .star .n4 { left: 15px; top: 57px; }
+
+        .star .g1 { left: 94px; top: 57px; width: 42px; transform: rotate(-90deg); }
+        .star .g2 { left: 105px; top: 70px; width: 42px; transform: rotate(0deg); }
+        .star .g3 { left: 94px; top: 86px; width: 42px; transform: rotate(90deg); }
+        .star .g4 { left: 44px; top: 70px; width: 42px; transform: rotate(180deg); }
+
+        /* Ring */
+        .ring .node {
+            border-radius: 50%;
+        }
+
+        .ring .n1 { left: 80px; top: 3px; }
+        .ring .n2 { left: 145px; top: 57px; }
+        .ring .n3 { left: 80px; top: 112px; }
+        .ring .n4 { left: 15px; top: 57px; }
+
+        .ring .g1 { left: 103px; top: 23px; width: 73px; transform: rotate(40deg); }
+        .ring .g2 { left: 160px; top: 83px; width: 73px; transform: rotate(140deg); }
+        .ring .g3 { left: 38px; top: 83px; width: 73px; transform: rotate(40deg); }
+        .ring .g4 { left: 38px; top: 23px; width: 73px; transform: rotate(140deg); }
+
+        /* Bus */
+        .bus .jalur-utama {
+            position: absolute;
+            left: 15px;
+            top: 70px;
+            width: 160px;
+            height: 4px;
+            background: #a99af2;
+            border-radius: 5px;
+        }
+
+        .bus .n1 { left: 20px; top: 22px; }
+        .bus .n2 { left: 70px; top: 22px; }
+        .bus .n3 { left: 120px; top: 22px; }
+        .bus .n4 { left: 70px; top: 105px; }
+
+        .bus .c1 { left: 33px; top: 50px; width: 3px; height: 20px; }
+        .bus .c2 { left: 83px; top: 50px; width: 3px; height: 20px; }
+        .bus .c3 { left: 133px; top: 50px; width: 3px; height: 20px; }
+        .bus .c4 { left: 83px; top: 73px; width: 3px; height: 32px; }
+
+        /* Mesh */
+        .mesh .n1 { left: 80px; top: 3px; }
+        .mesh .n2 { left: 145px; top: 57px; }
+        .mesh .n3 { left: 80px; top: 112px; }
+        .mesh .n4 { left: 15px; top: 57px; }
+
+        .mesh .g1 { left: 94px; top: 30px; width: 75px; transform: rotate(40deg); }
+        .mesh .g2 { left: 94px; top: 30px; width: 75px; transform: rotate(140deg); }
+        .mesh .g3 { left: 30px; top: 70px; width: 125px; transform: rotate(0deg); }
+        .mesh .g4 { left: 94px; top: 85px; width: 75px; transform: rotate(-40deg); }
+        .mesh .g5 { left: 94px; top: 85px; width: 75px; transform: rotate(-140deg); }
+
+        .navigasi {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 14px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .kembali {
+            background: #e5e8f5;
+            color: #536080;
+        }
+
+        .lanjut {
+            background: #6558df;
+            color: white;
+        }
+
+        .ulang-card {
+            background: #fff8e8;
+            border: 2px solid #f2d28b;
+            padding: 25px;
+            border-radius: 18px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .ulang-card h2 {
+            color: #9a6814;
+            margin-bottom: 12px;
+        }
+
+        .tombol-ulang {
+            background: #e9a52b;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .remedial-card {
+            background: #f0edff;
+            border: 2px solid #c9baff;
+            padding: 22px;
+            border-radius: 18px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .remedial-card h2 {
+            color: #6558df;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #77809c;
+        }
+
+        @media (max-width: 600px) {
+            .judul {
+                padding: 27px;
+            }
+
+            .judul h1 {
+                font-size: 25px;
+            }
+
+            .hiasan-judul {
+                right: 15px;
+                top: 20px;
+                font-size: 65px;
+            }
+
+            .materi-card {
+                padding: 22px;
+            }
+
+            .ilustrasi-topologi {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram {
+                transform: scale(.9);
+                transform-origin: center;
+            }
+
+            .navigasi {
+                flex-direction: column;
+            }
+
+            .navigasi .tombol {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/materi">← Kembali ke Daftar Materi</a>
+</header>
+
+<main class="container">
+
+    <section class="judul">
+        <div class="hiasan-judul">🌐</div>
+        <span>📚 MATERI 03</span>
+        <h1>Topologi Jaringan Komputer</h1>
+        <p>
+            Yuk kenali berbagai bentuk hubungan antarperangkat
+            dalam sebuah jaringan komputer!
+        </p>
+    </section>
+
+    <section class="materi-card">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+
+        <ul class="tujuan">
+            <li>Memahami pengertian topologi jaringan.</li>
+            <li>Mengenal berbagai jenis topologi jaringan.</li>
+            <li>Mengetahui karakteristik topologi Star, Ring, Bus, dan Mesh.</li>
+            <li>Mengenali contoh penggunaan topologi jaringan.</li>
+        </ul>
+    </section>
+
+    <section class="materi-card">
+        <h2>📖 Apa Itu Topologi Jaringan?</h2>
+
+        <p>
+            Topologi jaringan adalah pola atau bentuk hubungan
+            antara perangkat-perangkat yang saling terhubung
+            dalam suatu jaringan komputer.
+        </p>
+
+        <p>
+            Topologi menjelaskan bagaimana komputer, laptop,
+            dan perangkat jaringan lainnya dihubungkan
+            agar dapat saling berkomunikasi.
+        </p>
+
+        <div class="contoh">
+            💡 <b>Contoh sederhana:</b><br>
+            Bayangkan beberapa komputer di laboratorium sekolah
+            yang saling terhubung. Susunan hubungan komputer
+            tersebut disebut topologi jaringan.
+        </div>
+    </section>
+
+    <section class="materi-card">
+        <h2>⭐ Jenis-Jenis Topologi Jaringan</h2>
+
+        <h3>1. ⭐ Topologi Star</h3>
+        <p>
+            Topologi Star adalah topologi yang menghubungkan
+            seluruh perangkat ke satu perangkat pusat,
+            seperti switch.
+        </p>
+
+        <div class="ilustrasi-topologi">
+            <div class="topologi-item">
+                <div class="diagram star">
+                    <div class="garis g1"></div>
+                    <div class="garis g2"></div>
+                    <div class="garis g3"></div>
+                    <div class="garis g4"></div>
+                    <div class="node pusat">🔀</div>
+                    <div class="node n1">💻</div>
+                    <div class="node n2">🖥️</div>
+                    <div class="node n3">💻</div>
+                    <div class="node n4">🖥️</div>
+                </div>
+                <h3>⭐ Star</h3>
+                <p>Semua perangkat terhubung ke satu pusat jaringan.</p>
+            </div>
+
+            <div class="topologi-item">
+                <div class="diagram ring">
+                    <div class="garis g1"></div>
+                    <div class="garis g2"></div>
+                    <div class="garis g3"></div>
+                    <div class="garis g4"></div>
+                    <div class="node n1">💻</div>
+                    <div class="node n2">🖥️</div>
+                    <div class="node n3">💻</div>
+                    <div class="node n4">🖥️</div>
+                </div>
+                <h3>🔄 Ring</h3>
+                <p>Perangkat terhubung membentuk jalur lingkaran.</p>
+            </div>
+
+            <div class="topologi-item">
+                <div class="diagram bus">
+                    <div class="jalur-utama"></div>
+                    <div class="garis c1"></div>
+                    <div class="garis c2"></div>
+                    <div class="garis c3"></div>
+                    <div class="garis c4"></div>
+                    <div class="node n1">💻</div>
+                    <div class="node n2">🖥️</div>
+                    <div class="node n3">💻</div>
+                    <div class="node n4">🖥️</div>
+                </div>
+                <h3>🚌 Bus</h3>
+                <p>Perangkat menggunakan satu jalur utama.</p>
+            </div>
+
+            <div class="topologi-item">
+                <div class="diagram mesh">
+                    <div class="garis g1"></div>
+                    <div class="garis g2"></div>
+                    <div class="garis g3"></div>
+                    <div class="garis g4"></div>
+                    <div class="garis g5"></div>
+                    <div class="node n1">💻</div>
+                    <div class="node n2">🖥️</div>
+                    <div class="node n3">💻</div>
+                    <div class="node n4">🖥️</div>
+                </div>
+                <h3>🕸️ Mesh</h3>
+                <p>Perangkat memiliki beberapa jalur koneksi.</p>
+            </div>
+        </div>
+
+        <div class="contoh">
+            💡 <b>Contoh:</b><br>
+            Beberapa komputer di laboratorium sekolah
+            terhubung ke satu switch sebagai pusat jaringan.
+        </div>
+
+        <h3>2. 🔄 Topologi Ring</h3>
+        <p>
+            Topologi Ring adalah topologi yang menghubungkan
+            setiap perangkat sehingga membentuk jalur
+            seperti lingkaran.
+        </p>
+        <div class="contoh">
+            💡 <b>Contoh:</b><br>
+            Komputer terhubung secara berurutan membentuk
+            sebuah lingkaran.
+        </div>
+
+        <h3>3. 🚌 Topologi Bus</h3>
+        <p>
+            Topologi Bus adalah topologi yang menghubungkan
+            beberapa perangkat menggunakan satu jalur utama
+            sebagai media komunikasi.
+        </p>
+        <div class="contoh">
+            💡 <b>Contoh:</b><br>
+            Beberapa komputer terhubung pada satu kabel utama
+            yang digunakan bersama.
+        </div>
+
+        <h3>4. 🕸️ Topologi Mesh</h3>
+        <p>
+            Topologi Mesh adalah topologi yang menghubungkan
+            perangkat melalui beberapa jalur koneksi.
+            Perangkat dapat memiliki lebih dari satu jalur
+            untuk berkomunikasi.
+        </p>
+        <div class="contoh">
+            💡 <b>Contoh:</b><br>
+            Beberapa perangkat memiliki hubungan langsung
+            dengan perangkat lainnya sehingga tersedia
+            beberapa jalur komunikasi.
+        </div>
+    </section>
+
+    <section class="materi-card">
+        <h2>🧠 Perbedaan Jenis Topologi</h2>
+
+        <div class="topologi">
+            ⭐ <b>Star:</b> Menggunakan satu perangkat pusat.
+            <br><br>
+
+            🔄 <b>Ring:</b> Membentuk jalur seperti lingkaran.
+            <br><br>
+
+            🚌 <b>Bus:</b> Menggunakan satu jalur utama.
+            <br><br>
+
+            🕸️ <b>Mesh:</b> Memiliki beberapa jalur koneksi.
+        </div>
+    </section>
+
+    <section class="materi-card">
+        <h2>💡 Mengapa Topologi Jaringan Penting?</h2>
+
+        <p>
+            Topologi jaringan membantu kita memahami
+            bagaimana perangkat saling terhubung.
+            Pemilihan topologi juga berpengaruh terhadap
+            pengaturan dan pengelolaan jaringan komputer.
+        </p>
+
+        <p>
+            Dengan mengenal berbagai jenis topologi,
+            kita dapat memahami bentuk jaringan yang
+            digunakan di sekolah, rumah, maupun kantor.
+        </p>
+    </section>
+
+    {% if progres and progres.status_remedial == 1 %}
+    <section class="remedial-card">
+        <h2>🌟 Fase Remedial Mandiri</h2>
+
+        <p>
+            Kamu sedang berada pada fase remedial mandiri.
+            Pelajari kembali pengertian dan jenis-jenis
+            topologi jaringan komputer.
+        </p>
+
+        <p>
+            Putaran remedial ke-{{ progres.putaran_remedial }}.
+            Terus berlatih untuk meningkatkan pemahamanmu!
+        </p>
+    </section>
+    {% endif %}
+
+    {% if progres and progres.status_belajar_ulang == 1 %}
+    <section class="ulang-card">
+        <h2>📚 Waktunya Belajar Ulang!</h2>
+
+        <p>
+            Kamu sudah menyelesaikan 3 percobaan kuis
+            pada putaran ini. Pelajari kembali materi
+            Topologi Jaringan Komputer.
+        </p>
+
+        <p>
+            Setelah selesai belajar, tekan tombol berikut
+            untuk membuka kesempatan kuis pada putaran
+            berikutnya.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('selesai_belajar_ulang', nomor=3) }}">
+            <button type="submit" class="tombol tombol-ulang">
+                Saya Sudah Belajar Ulang →
+            </button>
+        </form>
+    </section>
+    {% endif %}
+
+    <div class="navigasi">
+
+        <a href="/materi" class="tombol kembali">
+            ← Daftar Materi
+        </a>
+
+        {% if not progres or (progres.tuntas != 1 and progres.status_belajar_ulang != 1) %}
+        <a href="/kuis/3" class="tombol lanjut">
+            📝 Mulai Kuis Materi 3 →
+        </a>
+        {% endif %}
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 EduJarkom | Belajar Jaringan Jadi Menyenangkan! 💜
+</footer>
+
+</body>
+</html>
+```

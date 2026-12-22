@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Belajar - EduJarkom</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+            color: #26334a;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5145cd;
+        }
+
+        .subjudul {
+            text-align: center;
+            color: #64748b;
+        }
+
+        .nilai {
+            margin: 25px 0;
+            padding: 25px;
+            text-align: center;
+            background: #eff6ff;
+            border-radius: 18px;
+        }
+
+        .angka {
+            font-size: 55px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .prediksi {
+            padding: 15px;
+            text-align: center;
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #f3e8ff;
+            color: #6d28d9;
+        }
+
+        .informasi, .rekomendasi, .kesalahan {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+
+        .rekomendasi {
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+        }
+
+        .kesalahan {
+            background: #fff7ed;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .remedial {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f3e8ff;
+            border-left: 5px solid #8b5cf6;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: #334155;
+        }
+
+        .soal {
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .tombol {
+            display: block;
+            margin-top: 15px;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            background: #5145cd;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .tombol:hover {
+            background: #3730a3;
+        }
+
+        .sekunder {
+            background: #0f766e;
+        }
+
+        .sekunder:hover {
+            background: #115e59;
+        }
+
+        .peringatan {
+            color: #b45309;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🎉 Hasil Belajarmu!</h1>
+
+    <p class="subjudul">{{ nama_materi }}</p>
+
+    <div class="nilai">
+        <div>Nilai kuismu</div>
+        <div class="angka">{{ nilai }}</div>
+        <div>{{ jumlah_benar }} dari 5 soal benar</div>
+    </div>
+
+    <div class="prediksi">
+        Prediksi kemampuan: {{ prediksi }}
+    </div>
+
+    <div class="informasi">
+        <h2>📊 Informasi Percobaan</h2>
+
+        <p>Materi: {{ materi_nomor }}</p>
+
+        {% if status_remedial %}
+            <p>Fase belajar: Remedial Mandiri</p>
+            <p>Putaran remedial: {{ putaran_remedial }}</p>
+        {% else %}
+            <p>Fase belajar: Pembelajaran Standar</p>
+            <p>Putaran belajar: {{ putaran_belajar }} dari 3</p>
+        {% endif %}
+
+        <p>Percobaan ke: {{ percobaan }} dari 3</p>
+        <p>Jawaban benar: {{ jumlah_benar }}</p>
+        <p>Jawaban salah: {{ jumlah_salah }}</p>
+        <p>Sisa percobaan: {{ sisa_percobaan }}</p>
+    </div>
+
+    <div class="kesalahan">
+        <h2>📝 Soal yang Perlu Dipelajari Kembali</h2>
+
+        {% if soal_salah %}
+            {% for soal in soal_salah %}
+                <div class="soal">
+                    <strong>Soal nomor {{ soal.nomor }}</strong>
+                    <p>{{ soal.pertanyaan }}</p>
+                    <p>📚 Topik: {{ soal.topik }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Hebat! Semua soal kamu jawab dengan benar.</p>
+        {% endif %}
+    </div>
+
+    <div class="rekomendasi">
+        <h2>💡 Rekomendasi Belajar</h2>
+        <p>{{ rekomendasi }}</p>
+    </div>
+
+    {% if bisa_lanjut %}
+
+        {% if materi_nomor == 3 %}
+
+            <div class="remedial">
+                <h2>🏆 Selamat! Seluruh Materi Berhasil Diselesaikan!</h2>
+                <p>
+                    Kamu berhasil mencapai kemampuan Tinggi
+                    pada materi terakhir, yaitu Topologi Jaringan.
+                    Seluruh tiga materi EduJarkom telah berhasil
+                    kamu selesaikan. Terus semangat belajar!
+                </p>
+            </div>
+
+            <a class="tombol" href="{{ url_for('daftar_materi') }}">
+                🏠 Kembali ke Daftar Materi
+            </a>
+
+        {% else %}
+
+            <div class="remedial">
+                <h2>🌟 Hebat! Materi Berhasil Dikuasai</h2>
+                <p>
+                    Prediksi kemampuanmu sudah Tinggi.
+                    Kamu berhasil menyelesaikan materi ini.
+                    Materi berikutnya sekarang dapat dibuka!
+                </p>
+            </div>
+
+            <a class="tombol" href="{{ url_for('daftar_materi') }}">
+                Lihat Materi Berikutnya 🚀
+            </a>
+
+        {% endif %}
+
+    {% elif percobaan_habis %}
+
+        {% if fase_remedial %}
+            <div class="remedial">
+                <h2>🌱 Lanjutkan Remedial Mandiri</h2>
+                <p>
+                    Kamu sudah menyelesaikan 3 percobaan
+                    pada putaran remedial ini. Pelajari kembali
+                    materi dan contoh-contohnya sebelum membuka
+                    putaran remedial berikutnya.
+                </p>
+            </div>
+
+        {% elif putaran_habis %}
+            <div class="remedial">
+                <h2>🌟 Saatnya Remedial Mandiri</h2>
+                <p>
+                    Kamu telah menyelesaikan 3 putaran
+                    pembelajaran standar. Sekarang lanjutkan
+                    dengan pembelajaran remedial mandiri
+                    agar lebih memahami materi.
+                </p>
+            </div>
+
+        {% else %}
+            <p class="peringatan">
+                Kesempatan kuis pada putaran ini sudah habis.
+                Pelajari kembali materi sebelum mencoba lagi!
+            </p>
+        {% endif %}
+
+        {% if materi_nomor == 1 %}
+            <a class="tombol" href="{{ url_for('materi_1') }}">
+                📖 Pelajari Kembali Materi 1
+            </a>
+        {% elif materi_nomor == 2 %}
+            <a class="tombol" href="{{ url_for('materi_2') }}">
+                📖 Pelajari Kembali Materi 2
+            </a>
+        {% elif materi_nomor == 3 %}
+            <a class="tombol" href="{{ url_for('materi_3') }}">
+                📖 Pelajari Kembali Materi 3
+            </a>
+        {% endif %}
+
+    {% else %}
+
+        <a class="tombol"
+           href="{{ url_for('kuis_1') if materi_nomor == 1 else url_for('kuis_nomor', nomor=materi_nomor) }}">
+            Ulangi Kuis 🔄
+        </a>
+
+        <a class="tombol sekunder"
+           href="{{ url_for('daftar_materi') }}">
+            Kembali ke Daftar Materi
+        </a>
+
+    {% endif %}
+
+</div>
+</body>
+</html>
+```
